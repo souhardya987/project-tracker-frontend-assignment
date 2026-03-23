@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-300: #cbd5e1;
+  --color-surface-400: #94a3b8;
+  --color-surface-500: #64748b;
+  --color-surface-600: #475569;
+  --color-surface-700: #334155;
+  --color-surface-800: #1e293b;
+  --color-surface-900: #0f172a;
+  --color-surface-950: #020617;
+
+  --color-critical: #ef4444;
+  --color-critical-light: #fef2f2;
+  --color-high: #f97316;
+  --color-high-light: #fff7ed;
+  --color-medium: #eab308;
+  --color-medium-light: #fefce8;
+  --color-low: #22c55e;
+  --color-low-light: #f0fdf4;
+
+  --color-todo: #6366f1;
+  --color-todo-light: #eef2ff;
+  --color-in-progress: #3b82f6;
+  --color-in-progress-light: #eff6ff;
+  --color-in-review: #f59e0b;
+  --color-in-review-light: #fffbeb;
+  --color-done: #10b981;
+  --color-done-light: #ecfdf5;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-surface-50);
+    color: var(--color-surface-900);
+    min-height: 100vh;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: var(--color-surface-950);
+      color: var(--color-surface-100);
+    }
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-300) transparent;
+}
+
+@utility drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.9;
+  transform: rotate(2deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+@utility drop-highlight {
+  outline: 2px dashed var(--color-primary-400);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--color-primary-400) 8%, transparent);
+}
+
+.glass {
+  background: color-mix(in srgb, white 80%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, white 60%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass {
+    background: color-mix(in srgb, var(--color-surface-800) 80%, transparent);
+    border-color: color-mix(in srgb, var(--color-surface-700) 60%, transparent);
+  }
+}
