@@ -38,10 +38,7 @@ Instead of leveraging heavy libraries like `react-beautiful-dnd` or `dnd-kit`, a
 - Uses absolute-positioned floating clones (ghosts) and `document.elementFromPoint` to detect drop zones dynamically based on `data-column` attributes.
 - Provides immediate visual feedback without triggering expensive React re-renders mid-drag.
 
-## Lighthouse Screenshot
 
-![Lighthouse Score](./lighthouse.png)
-*(Please replace the image above with an actual screenshot of the live Lighthouse audit)*
 
 ## Explanation
 
@@ -50,3 +47,9 @@ Instead of leveraging heavy libraries like `react-beautiful-dnd` or `dnd-kit`, a
 **How I handled the drag placeholder without layout shift:** During custom drag-and-drop, when a card is actively dragged, its original DOM node is not removed entirely to avoid instantaneous layout collapse. Instead, a CSS `opacity: 0` strategy is used (rendering an invisible placeholder block). By retaining the dimensional footprint of the original card inside the column while absolute positioning a graphical "ghost" clone under the active pointer, sibling cards do not instantly shift upward. When crossing valid drop zones, the target column simply inserts a matching height placeholder, orchestrating a seamless snap without jarring reflows.
 
 **One thing I'd refactor with more time:** Given more time, I would abstract the drag-and-drop pointer calculations into an independent generic Hook builder (e.g., `useDraggable`, `useDroppable`) rather than a single monolithic `useDragAndDrop` orchestrator, which would increase reusability and decouple it completely from Kanban-specific status logic.
+
+## Lighthouse Screenshot
+
+<img width="1685" height="814" alt="Screenshot 2026-03-23 164834" src="https://github.com/user-attachments/assets/29c88bde-9b80-422b-a39a-019b90281430" />
+
+
